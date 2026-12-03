@@ -129,7 +129,7 @@ section { position: relative; padding: 16vh 6vw; }
 .reveal:nth-child(2) { transition-delay: .08s; } .reveal:nth-child(3) { transition-delay: .16s; } .reveal:nth-child(4) { transition-delay: .24s; }
 .hero-art { position: relative; aspect-ratio: 1; }
 .hero-art .mascot { position: absolute; width: 58%; left: 21%; top: 24%; animation: float 3.4s ease-in-out infinite; filter: drop-shadow(0 24px 20px rgba(29, 35, 64, .25)); z-index: 2; }
-.hb { position: absolute; width: 36%; filter: drop-shadow(0 14px 10px rgba(29, 35, 64, .2)); animation: float 4s ease-in-out infinite; transform: translateY(calc(var(--hp, 0) * var(--k) * 1px)); }
+.hb { position: absolute; width: 46%; height: 46%; object-fit: contain; filter: drop-shadow(0 14px 10px rgba(29, 35, 64, .2)); animation: float 4s ease-in-out infinite; transform: translateY(calc(var(--hp, 0) * var(--k) * 1px)); }
 .hb1 { left: 0; top: 0; --k: -.25; animation-delay: -1s; }
 .hb2 { right: 0; top: 4%; --k: -.4; animation-delay: -2s; }
 .hb3 { left: -4%; bottom: 2%; --k: -.15; animation-delay: -.5s; }
