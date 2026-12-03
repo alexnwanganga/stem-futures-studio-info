@@ -39,13 +39,13 @@
   $$("[data-count]").forEach((el) => countIO.observe(el));
 
   /* ---------- career world steps ---------- */
-  const map = $("#map");
+  const map = $(".map-frame");
   const stepIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       const n = e.target.dataset.step;
       $$(".step").forEach((s) => s.classList.toggle("active", s === e.target));
-      map.className = "map s" + n;
+      map.className = "map-frame s" + n;
     });
   }, { rootMargin: "-45% 0px -45% 0px" });
   $$(".step").forEach((s) => stepIO.observe(s));
@@ -56,7 +56,7 @@
     if (!entries[0].isIntersecting) return;
     chatIO.disconnect();
     [...chat.children].forEach((m, i) => setTimeout(() => m.classList.add("show"), reduce ? 0 : 400 + i * 900));
-  }, { threshold: 0.4 });
+  }, { threshold: 0.2 });
   chatIO.observe(chat);
 
   /* ---------- typed game prompt ---------- */
@@ -81,7 +81,8 @@
   links.forEach((a) => { const s = $(a.getAttribute("href")); s && secIO.observe(s); });
 
   /* ---------- scroll-linked effects ---------- */
-  const nav = $(".nav"), bar = $(".progress span"), hero = $(".hero-inner");
+  const nav = $(".nav"), bar = $(".progress span"), hero = $(".hero-inner"), heroArt = $(".hero-art");
+  const people = $(".people"), buddy = $(".buddy");
   const hs = $("#pages"), track = $("#track"), cards = $$(".card");
   const pipe = $("#pipeline"), steps = $$("#pipeline li");
   const layersSec = $("#safety"), layers = $$(".layer");
@@ -96,8 +97,12 @@
 
     if (!reduce) {
       hero.style.setProperty("--hy", y * 0.35);
-      hero.style.setProperty("--ho", clamp(1 - y / (innerHeight * 0.8)));
+      heroArt.style.setProperty("--hp", y);
     }
+
+    buddy.classList.toggle("on", y > innerHeight * 1.2 && y < max - innerHeight * 0.6);
+    const pr2 = people.getBoundingClientRect();
+    people.style.setProperty("--pp2", clamp((innerHeight - pr2.top) / (pr2.height + innerHeight * 0.25)));
 
     // horizontal cards
     const p = through(hs);
@@ -118,29 +123,4 @@
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener("resize", onScroll);
   onScroll();
-
-  /* ---------- starfield ---------- */
-  const cv = $("#stars"), ctx = cv.getContext("2d");
-  let stars = [], W, H;
-  const size = () => {
-    const dpr = devicePixelRatio || 1;
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    stars = Array.from({ length: Math.round(W * H / 5000) }, () => ({
-      x: Math.random() * W, y: Math.random() * H, z: Math.random() * 1.5 + 0.3, t: Math.random() * 6,
-    }));
-  };
-  const draw = (t) => {
-    ctx.clearRect(0, 0, W, H);
-    const off = scrollY;
-    for (const s of stars) {
-      const yy = (s.y - off * s.z * 0.3 + H) % H;
-      ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(t / 1400 + s.t));
-      ctx.fillStyle = s.z > 1.4 ? "#5eead4" : s.z > 1.1 ? "#a78bfa" : "#ffffff";
-      ctx.beginPath(); ctx.arc(s.x, yy, s.z, 0, 7); ctx.fill();
-    }
-    if (!reduce && scrollY < innerHeight * 1.2) requestAnimationFrame(draw);
-    else if (!reduce) setTimeout(() => requestAnimationFrame(draw), 300);
-  };
-  size(); addEventListener("resize", size); requestAnimationFrame(draw);
 })();
