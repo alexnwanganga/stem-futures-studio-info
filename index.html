@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STEM Futures Studio: career exploration for grades 6–8</title>
+  <meta name="description" content="STEM Futures Studio lets middle school students explore real careers through a game-like Career World, AI career guides, illustrated pages, comics and playable career games, all set up and reviewed by their teacher." />
+  <meta property="og:title" content="STEM Futures Studio" />
+  <meta property="og:description" content="A Career World for grades 6–8, built on real O*NET data and run by teachers." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav">
+    <a class="brand" href="#top"><span class="logo">◆</span> STEM Futures Studio</a>
+    <nav aria-label="Sections">
+      <a href="#world">Career World</a>
+      <a href="#guides">Guides</a>
+      <a href="#games">Games</a>
+      <a href="#teachers">Teachers</a>
+      <a href="#safety">Safety</a>
+    </nav>
+    <a class="btn small" href="#contact">Get in touch</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="eyebrow reveal">For middle school classrooms · grades 6–8</p>
+        <h1 class="reveal">Find out what a job is <em>really</em> like, before you have to choose one.</h1>
+        <p class="lead reveal">STEM Futures Studio turns career exploration into a world students can walk around in. They meet AI career guides, read and play their way through real jobs, and teachers stay in charge of all of it.</p>
+        <div class="cta-row reveal">
+          <a class="btn" href="#world">Take the tour</a>
+          <a class="btn ghost" href="#teachers">I'm a teacher</a>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span>scroll</div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stat reveal"><b data-count="6">0</b><span>teacher tools in one workspace</span></div>
+      <div class="stat reveal"><b data-count="4">0</b><span>ways into every career: chat, page, comic, game</span></div>
+      <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>of career facts traced to government data</span></div>
+      <div class="stat reveal"><b data-count="0">0</b><span>pieces of student personal data sent to outside AI</span></div>
+    </section>
+
+    <!-- CAREER WORLD: sticky scrollytelling -->
+    <section id="world" class="story">
+      <div class="story-sticky">
+        <div class="map" id="map" aria-hidden="true">
+          <div class="district d1"><span>STEM &amp; Engineering</span>
+            <i class="b">🔬</i><i class="b">🤖</i><i class="b">🛰️</i><i class="b">🌉</i></div>
+          <div class="district d2"><span>Health &amp; Service</span>
+            <i class="b">🩺</i><i class="b">🚒</i><i class="b">🧬</i></div>
+          <div class="district d3"><span>Arts &amp; Media</span>
+            <i class="b">🎨</i><i class="b">🎬</i><i class="b">🎧</i></div>
+          <div class="walker">🧑‍🎓</div>
+          <div class="popup">
+            <b>🤖 Robotics Engineer</b>
+            <span>💬 Chat</span><span>📄 Page</span><span>💥 Comic</span><span>🎮 Game</span>
+          </div>
+        </div>
+      </div>
+      <div class="story-steps">
+        <article class="step" data-step="1">
+          <p class="eyebrow">01 · Career World</p>
+          <h2>A town where every building is a job.</h2>
+          <p>Students join their class with a code and land in a colorful, game-like town.</p>
+        </article>
+        <article class="step" data-step="2">
+          <h2>Organized into districts.</h2>
+          <p>STEM &amp; Engineering, Health &amp; Service, Arts &amp; Media, and more. Each town is generated from a fixed seed, so the whole class sees the same world.</p>
+        </article>
+        <article class="step" data-step="3">
+          <h2>Walk in, and the career opens up.</h2>
+          <p>Every building leads to a career guide chat, an illustrated career page, a comic strip, or a playable game.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GUIDES -->
+    <section id="guides" class="split">
+      <div class="copy">
+        <p class="eyebrow reveal">02 · AI Career Guides</p>
+        <h2 class="reveal">Ask a marine biologist anything.</h2>
+        <p class="reveal">Each building has a career guide: an AI character who talks about the job in age-appropriate language. Students can type or speak. Guides can look up real pay data, show NASA images or pull in examples from science libraries, but only with the tools their teacher allows.</p>
+        <ul class="ticks reveal">
+          <li>Plans, calls a tool, then answers in plain words</li>
+          <li>Technical noise filtered out before students see it</li>
+          <li>Interests noted, always linked to the exact message they came from</li>
+        </ul>
+      </div>
+      <div class="chat" id="chat" aria-label="Example chat">
+        <div class="msg me">What does a marine biologist do all day? 🐋</div>
+        <div class="msg bot">Some days I'm on a boat tagging sea turtles. Other days I'm in a lab looking at water samples under a microscope!</div>
+        <div class="msg tool">🔧 looking up pay data (O*NET)…</div>
+        <div class="msg bot">Most marine biologists in the US earn around <b>$70k</b> a year. Want to see what my research boat looks like?</div>
+        <div class="msg me">YES</div>
+        <div class="typing"><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <!-- PAGES & COMICS: horizontal scroll -->
+    <section id="pages" class="hscroll">
+      <div class="hscroll-sticky">
+        <div class="hscroll-head">
+          <p class="eyebrow">03 · Pages &amp; Comics</p>
+          <h2>One career, told four ways.</h2>
+        </div>
+        <div class="track" id="track">
+          <div class="card c1"><span class="tag">About the job</span><h3>Civil Engineer</h3><p>Designs the bridges, roads and water systems a city runs on.</p><div class="art">🌉</div></div>
+          <div class="card c2"><span class="tag">A day in the life</span><h3>8:00 · site visit</h3><p>Checks the concrete pour. 1:00: models load stress on a laptop.</p><div class="art">🦺</div></div>
+          <div class="card c3"><span class="tag">Education path</span><h3>High school → B.S.</h3><p>AP Physics and Calculus help. College Scorecard shows cost and outcomes.</p><div class="art">🎓</div></div>
+          <div class="card c4 comic"><span class="tag">Comic</span><div class="panels"><div>“The bridge is swaying!”</div><div>“Time to add a truss.”</div><div>✨ Fixed.</div></div></div>
+          <div class="card c5"><span class="tag">Quick quiz</span><h3>What holds a suspension bridge up?</h3><p>☐ Magic<br />☑ Cables in tension<br />☐ Hope</p><div class="art">✅</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES: pipeline -->
+    <section id="games" class="pipeline-sec">
+      <p class="eyebrow reveal">04 · Career Games</p>
+      <h2 class="reveal">Describe a game in a sentence. Get a playable one.</h2>
+      <p class="lead reveal">Teachers type what they want in plain English. The studio designs the game, builds it, tests it and hands it back for review.</p>
+      <div class="prompt reveal"><span class="caret">›</span> <span id="typed"></span><span class="cursor">|</span></div>
+      <ol class="pipeline" id="pipeline">
+        <li><b>📝 Game plan</b><span>Rules, rounds, and what it teaches, up to three NGSS or state standards, each used in a named round.</span></li>
+        <li><b>⚙️ Build</b><span>The AI writes the code inside a sandbox: no commands, no internet.</span></li>
+        <li><b>🧪 Auto-check</b><span>Code is checked automatically, with a few tries to fix problems.</span></li>
+        <li><b>👀 Teacher review</b><span>Preview, ask for changes, publish when happy.</span></li>
+      </ol>
+    </section>
+
+    <!-- TEACHERS: tabs that light up -->
+    <section id="teachers" class="teachers">
+      <div class="teachers-head">
+        <p class="eyebrow reveal">05 · For Teachers</p>
+        <h2 class="reveal">One workspace. Six tabs. You decide everything.</h2>
+      </div>
+      <div class="tabs">
+        <div class="tab reveal"><i>🧑‍🚀</i><h3>Agents</h3><p>Add, rename and remove career guides. Choose which tools each one can use.</p></div>
+        <div class="tab reveal"><i>💬</i><h3>Studio</h3><p>A chat assistant for you. “Add a guide for nurses.” Done.</p></div>
+        <div class="tab reveal"><i>📄</i><h3>Pages</h3><p>Generate, preview and publish career pages and comics.</p></div>
+        <div class="tab reveal"><i>🎮</i><h3>Games</h3><p>Plain-English game requests, built and ready to playtest.</p></div>
+        <div class="tab reveal"><i>📊</i><h3>Dashboard</h3><p>Careers visited, interests, time spent, what each student finished.</p></div>
+        <div class="tab reveal"><i>🛡️</i><h3>AI Rules</h3><p>Set what AI may create, and run a safety test against tricky questions.</p></div>
+      </div>
+      <p class="note reveal">Nothing the AI generates reaches students until a teacher publishes it. The studio never grades students or tells them which career to pick.</p>
+    </section>
+
+    <!-- SAFETY: stacking layers -->
+    <section id="safety" class="layers-sec">
+      <div class="layers-sticky">
+        <div class="copy">
+          <p class="eyebrow">06 · Safety by design</p>
+          <h2>Layer on layer of protection.</h2>
+          <p>Every layer is enforced by the server, not just shown on screen.</p>
+        </div>
+        <div class="layers" id="layers">
+          <div class="layer"><b>Teacher control</b><span>AI Rules set what can be created or edited</span></div>
+          <div class="layer"><b>Review before publish</b><span>Everything starts as a draft</span></div>
+          <div class="layer"><b>Clean output</b><span>Leaked technical text filtered out</span></div>
+          <div class="layer"><b>Sandboxed games</b><span>No commands, no internet</span></div>
+          <div class="layer"><b>Student privacy</b><span>Only class settings and career data leave the system</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA -->
+    <section id="data" class="data">
+      <p class="eyebrow reveal">07 · Grounded in real data</p>
+      <h2 class="reveal">Facts come from the source, not from the AI's imagination.</h2>
+      <p class="lead reveal">The AI only picks and simplifies. Every fact it keeps must point back to a real entry, and anything it can't back up is thrown away.</p>
+      <div class="marquee" aria-label="Data sources">
+        <div class="marquee-row">
+          <span>O*NET · US Dept. of Labor</span><span>College Scorecard</span><span>NGSS</span><span>Indiana Dept. of Education</span><span>AP Course Catalog</span><span>NASA</span><span>Wikimedia</span><span>PubChem</span><span>Our World in Data</span><span>Art Institute of Chicago</span>
+          <span aria-hidden="true">O*NET · US Dept. of Labor</span><span aria-hidden="true">College Scorecard</span><span aria-hidden="true">NGSS</span><span aria-hidden="true">Indiana Dept. of Education</span><span aria-hidden="true">AP Course Catalog</span><span aria-hidden="true">NASA</span><span aria-hidden="true">Wikimedia</span><span aria-hidden="true">PubChem</span><span aria-hidden="true">Our World in Data</span><span aria-hidden="true">Art Institute of Chicago</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact" class="final">
+      <h2 class="reveal">Bring the Career World to your classroom.</h2>
+      <p class="lead reveal">We're working with schools now. Tell us about your class.</p>
+      <a class="btn big reveal" href="mailto:hello@example.com">Contact us</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="yr"></span> STEM Futures Studio</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>
