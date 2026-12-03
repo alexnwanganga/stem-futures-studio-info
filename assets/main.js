@@ -95,6 +95,7 @@
     bar.style.setProperty("--p", max ? y / max : 0);
     nav.classList.toggle("scrolled", y > 40);
 
+    document.documentElement.style.setProperty("--e", clamp(y / (innerHeight * 0.9)));
     if (!reduce) {
       hero.style.setProperty("--hy", y * 0.35);
       heroArt.style.setProperty("--hp", y);
@@ -123,4 +124,28 @@
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener("resize", onScroll);
   onScroll();
+
+  /* ---------- starfield ---------- */
+  const cv = $("#stars"), ctx = cv.getContext("2d");
+  let stars = [], W, H;
+  const size = () => {
+    const dpr = devicePixelRatio || 1;
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({ length: Math.round(W * H / 3500) }, () => ({
+      x: Math.random() * W, y: Math.random() * H, z: Math.random() * 1.5 + 0.3, t: Math.random() * 6,
+    }));
+  };
+  const colors = ["#ffffff", "#ffffff", "#bfe9ff", "#d9ffe4", "#fff3b0"];
+  const draw = (t) => {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      const yy = ((s.y - scrollY * s.z * 0.12) % H + H) % H;
+      ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(t / 1500 + s.t));
+      ctx.fillStyle = colors[Math.floor(s.t) % colors.length];
+      ctx.beginPath(); ctx.arc(s.x, yy, s.z * 0.9, 0, 7); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  };
+  size(); addEventListener("resize", size); requestAnimationFrame(draw);
 })();
