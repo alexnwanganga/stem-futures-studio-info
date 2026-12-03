@@ -156,19 +156,11 @@ section { position: relative; padding: 16vh 6vw; }
   position: relative; width: 100%; aspect-ratio: 2200 / 1073; border-radius: 28px; overflow: hidden;
   border: 8px solid rgba(255,255,255,.85); background: #7cc4ef; box-shadow: 0 0 0 1px var(--line), 0 40px 100px -30px rgba(56, 189, 248, .6);
 }
-.world {
-  position: absolute; inset: 0;
-  transform: scale(var(--z, 1)) translate(calc(50% - var(--fx, 50%)), calc(50% - var(--fy, 50%)));
-  transition: transform 1.4s var(--ease);
-}
-.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.shot-plaza, .shot-town { opacity: 0; transform: scale(1.08); transition: opacity .8s, transform 1.6s var(--ease); }
-.s2 .world { --z: 1.9; --fx: 72%; --fy: 27%; }
-.s3 .shot-plaza { opacity: 1; transform: none; }
-.s4 .shot-town { opacity: 1; transform: none; }
+.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.1); transition: opacity .9s, transform 2.2s var(--ease); }
+.s1 .shot-1, .map-frame:not([class*=" s"]) .shot-1, .s2 .shot-2, .s3 .shot-3, .s4 .shot-4 { opacity: 1; transform: none; }
 .badge3d { position: absolute; right: 12px; bottom: 12px; font-family: var(--display); font-weight: 600; font-size: .8rem; color: #fff; background: rgba(4, 8, 22, .65); padding: .3em .9em; border-radius: 99px; backdrop-filter: blur(6px); }
 .popup {
-  position: absolute; left: 4%; top: 6%; padding: .8rem 1rem; border-radius: 18px; background: #fff;
+  position: absolute; left: 3%; bottom: 5%; padding: .8rem 1rem; border-radius: 18px; background: #fff;
   box-shadow: 0 6px 0 #dfe4f2, 0 20px 40px -20px rgba(0, 0, 0, .4);
   color: var(--dark); opacity: 0; transform: translateY(14px) scale(.85); transform-origin: top left; transition: all .5s .7s var(--pop);
 }
