@@ -5,7 +5,7 @@
   --paper-2: rgba(255, 255, 255, .08);
   --ink: #eef5ff;
   --dark: #0b1530;
-  --muted: #a8bad8;
+  --muted: #e2ecfc;
   --line: rgba(255, 255, 255, .13);
   --gold: #facc15;
   --gold-d: #b98f00;
@@ -37,7 +37,7 @@ h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .05em
 p { margin: 0 0 1em; }
 a { color: inherit; }
 section { position: relative; padding: 16vh 6vw; }
-.lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--muted); max-width: 44rem; }
+.lead { font-size: clamp(1.25rem, 1.9vw, 1.55rem); line-height: 1.55; color: var(--muted); max-width: 44rem; }
 .pill {
   display: inline-block; font-family: var(--display); font-weight: 600; font-size: .85rem; letter-spacing: .02em;
   padding: .35em 1em; border-radius: 99px; background: var(--paper); color: var(--green);
@@ -151,7 +151,7 @@ section { position: relative; padding: 16vh 6vw; }
 .story-sticky { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; }
 .story-steps .step { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; opacity: .2; transform: translateX(20px); transition: opacity .5s, transform .5s var(--ease); }
 .story-steps .step.active { opacity: 1; transform: none; }
-.story-steps p:not(.pill) { color: var(--muted); font-size: 1.1rem; }
+.story-steps p:not(.pill) { color: var(--muted); font-size: clamp(1.2rem, 1.8vw, 1.5rem); }
 .map-frame { box-sizing: border-box;
   position: relative; width: 100%; aspect-ratio: 2200 / 1073; border-radius: 28px; overflow: hidden;
   border: 8px solid rgba(255,255,255,.85); background: #7cc4ef; box-shadow: 0 0 0 1px var(--line), 0 40px 100px -30px rgba(56, 189, 248, .6);
@@ -307,10 +307,10 @@ footer .peek { position: absolute; width: 90px; top: -78px; left: 8vw; }
 }
 
 /* night sky turns into a blue day sky with drifting clouds */
-.sky { position: absolute; inset: 0; opacity: var(--sky, 0); background: linear-gradient(180deg, #1e6fd9 0%, #3b9cf0 45%, #8fd3ff 80%, #d8f1ff 100%); }
+.sky { position: absolute; inset: 0; opacity: var(--sky, 0); background: linear-gradient(180deg, #0c3f94 0%, #1a64c4 45%, #3b8fe0 80%, #6cb6ee 100%); }
 .clouds { position: absolute; inset: 0; opacity: var(--sky, 0); }
 .clouds i {
-  position: absolute; width: 34vw; height: 11vw; border-radius: 50%; background: #fff; filter: blur(22px); opacity: .6;
+  position: absolute; width: 34vw; height: 11vw; border-radius: 50%; background: #fff; filter: blur(26px); opacity: .4;
   box-shadow: 9vw -3vw 0 1vw #fff, -8vw -1.5vw 0 .3vw #fff;
   animation: drift 90s linear infinite; left: -45vw;
 }
@@ -323,5 +323,8 @@ footer .peek { position: absolute; width: 90px; top: -78px; left: 8vw; }
 @keyframes drift { to { left: 110vw; } }
 @media (prefers-reduced-motion: reduce) { .clouds i { animation-play-state: paused; } }
 /* keep light text readable over bright sky and clouds */
-h1, h2, h3, .lead, section p { text-shadow: 0 2px 14px rgba(4, 20, 60, .55), 0 1px 3px rgba(4, 20, 60, .45); }
+h1, h2, h3, .lead, section p { text-shadow: 0 2px 18px rgba(2, 12, 40, .8), 0 1px 4px rgba(2, 12, 40, .7); }
 .card h3, .card p, .comic *, .msg { text-shadow: none; }
+/* soft veil over the day sky so text stays readable */
+.space::after { content: ""; position: absolute; inset: 0; background: rgba(3, 14, 44, .42); opacity: var(--sky, 0); }
+section .lead { font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.55; font-weight: 600; }
