@@ -50,7 +50,7 @@ section { position: relative; padding: 16vh 6vw; }
 .earth {
   position: absolute; left: 50%; top: 50%; width: min(130vmin, 1100px); aspect-ratio: 1;
   transform: translate(-50%, calc(-50% + (1 - var(--e, 0)) * 62vh)) scale(calc(.55 + var(--e, 0) * .55));
-  filter: blur(calc(var(--e, 0) * 9px)) brightness(calc(1 - var(--e, 0) * .35));
+  filter: blur(calc(var(--e, 0) * 9px)) brightness(calc(1 - var(--e, 0) * .35 + var(--sky, 0) * .3));
 }
 .globe {
   position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
@@ -305,3 +305,23 @@ footer .peek { position: absolute; width: 90px; top: -78px; left: 8vw; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* night sky turns into a blue day sky with drifting clouds */
+.sky { position: absolute; inset: 0; opacity: var(--sky, 0); background: linear-gradient(180deg, #1e6fd9 0%, #3b9cf0 45%, #8fd3ff 80%, #d8f1ff 100%); }
+.clouds { position: absolute; inset: 0; opacity: var(--sky, 0); }
+.clouds i {
+  position: absolute; width: 34vw; height: 11vw; border-radius: 50%; background: #fff; filter: blur(22px); opacity: .6;
+  box-shadow: 9vw -3vw 0 1vw #fff, -8vw -1.5vw 0 .3vw #fff;
+  animation: drift 90s linear infinite; left: -45vw;
+}
+.clouds i:nth-child(1) { top: 12%; animation-delay: -10s; }
+.clouds i:nth-child(2) { top: 30%; animation-duration: 120s; animation-delay: -70s; transform: scale(.7); }
+.clouds i:nth-child(3) { top: 55%; animation-duration: 105s; animation-delay: -40s; }
+.clouds i:nth-child(4) { top: 75%; animation-duration: 140s; animation-delay: -95s; opacity: .7; }
+.clouds i:nth-child(5) { top: 20%; animation-duration: 160s; animation-delay: -130s; opacity: .6; }
+.clouds i:nth-child(6) { top: 88%; animation-duration: 110s; animation-delay: -20s; }
+@keyframes drift { to { left: 110vw; } }
+@media (prefers-reduced-motion: reduce) { .clouds i { animation-play-state: paused; } }
+/* keep light text readable over bright sky and clouds */
+h1, h2, h3, .lead, section p { text-shadow: 0 2px 14px rgba(4, 20, 60, .55), 0 1px 3px rgba(4, 20, 60, .45); }
+.card h3, .card p, .comic *, .msg { text-shadow: none; }

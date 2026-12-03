@@ -96,6 +96,7 @@
     nav.classList.toggle("scrolled", y > 40);
 
     document.documentElement.style.setProperty("--e", clamp(y / (innerHeight * 0.9)));
+    document.documentElement.style.setProperty("--sky", clamp((y - innerHeight * 0.9) / (innerHeight * 1.1)));
     if (!reduce) {
       hero.style.setProperty("--hy", y * 0.35);
       heroArt.style.setProperty("--hp", y);
